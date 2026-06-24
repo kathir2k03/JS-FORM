@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Form</title>
+    <style>
+        *{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+body{
+    background-color:lightgreen;
+    margin: 30px ;
+    font-size: 1.2rem;
+}
+h1{
+    font-size: 1.3rem;
+}
+.form{
+    height:600px;
+    padding: 20px;
+    background-color: white;
+}
+input{
+    padding: 5px;
+    
+}
+#name{
+    display: block;
+    width: 100%;
+    margin: 10px;
+}
+#email{
+    margin: 10px;
+
+    display: block;
+    width: 100%;
+
+}
+#password{
+
+    margin: 10px;
+    display: block;
+    width: 100%;
+
+}
+
+
+#Course{
+    display: block;
+    margin: 10px;
+ width: 100%;
+ padding: 10px;
+
+}
+
+fieldset{
+
+    margin: 10px;
+    border: none;
+
+}
+#agree{
+    
+    margin: 10px; 
+}
+
+.button > button{
+    margin: 10px; 
+    margin-left: 10px; 
+    color: white;
+      background-color: black;
+      width: 40%;
+      height: 30px;
+}
+    </style>
+</head>
+<body>
+    
+<div class="form">
+    <h1>FORM EVENTS IN JAVASCRIPT</h1>
+    <form action="get" autocomplete="off">
+        <input type="text" id="name" placeholder="UserName">
+        <label for="name"></label>
+        <input type="email" id="email" placeholder="Email">
+        <label for="name"></label>
+        <input type="password" id="password" placeholder="password">
+        <label for="password"></label>
+        <label for="select"></label>
+        <select  id="Course">
+            <option value="">Select Course</option>
+            <option value="HTML">HTML</option>
+            <option value="CSS">CSS</option>
+            <option value="javascript">javascript</option>
+        </select>
+        <fieldset>
+            <legend>Gender</legend>
+                <label for="Male"><input type="radio" name="gender" value="male">Male</label>
+                <label for="female">            <input type="radio" name="gender" value="female">Female</label>
+           
+        </fieldset>
+        <input type="checkbox" id="agree">
+        <label for="agree">I agreed the terms and conditions.</label>
+        <div class="button">
+            <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+        </div>
+        
+       </form>
+    
+      <script>
+        const form = document.querySelector(".form")
+const fname = document.getElementById("name")
+const mail = document.getElementById("email")
+const password = document.getElementById("password")
+const course = document.getElementById("Course")
+const checkbox = document.getElementById("agree")
+const radios = document.querySelectorAll('input[name = "gender"]')
+
+form.addEventListener("submit",function (e){
+  e.preventDefault()
+  console.log("form submitted")
+  console.log(fname.value)
+  console.log(mail.value)
+  console.log(password.value)
+//submit completed
+
+radios.forEach((radio) => {
+    if(radio.checked){
+        checkedRadio = radio.value;
+    };
+
+});
+console.log(checkedRadio)
+
+
+//checked completed
+})
+course.addEventListener("change", function(e){
+   coursename = e.target.value;
+   console.log(coursename)
+})
+//change completed
+form.addEventListener("reset", function(e){
+console.log("form was resetted")
+ })
+//reset completed
+
+let checkedRadio = ""
+
+checkbox.addEventListener ("change", (e)=> {
+    if (e.target.checked) {
+        console.log("check box is checked")
+    }
+    else{
+        console.log("unChecked")
+    }
+})
+//change completed
+
+fname.addEventListener("input", (e) => {
+    console.log(e.target.value)
+})
+
+//input completed
+
+fname.addEventListener("focus",function (e) {
+    fname.style.backgroundColor = "red"
+})
+//focus completed
+fname.addEventListener("blur",function (e) {
+    fname.style.backgroundColor = "green"
+})
+//blur completed
+password.addEventListener("focus",function (e) {
+    password.style.backgroundColor = "red"
+})
+
+password.addEventListener("blur",function (e) {
+    password.style.backgroundColor = "green"
+})
+
+      </script> 
+</div>
+</body>
+</html>
